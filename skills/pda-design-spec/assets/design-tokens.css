@@ -1,0 +1,135 @@
+/* PDA 设计 token —— 与 references/design-tokens.md 一致
+ * 设计稿基准：360 × 720 @1x
+ * 尺寸类参与 postcss-px-to-viewport 转换；字号固定 px
+ */
+:root {
+  /* ---------- 间距（8pt 栅格） ---------- */
+  --sp-1: 4px;
+  --sp-2: 8px;
+  --sp-3: 12px;
+  --sp-4: 16px;
+  --sp-5: 24px;
+  --sp-6: 32px;
+
+  /* ---------- 结构高度 ---------- */
+  --safe-top: env(safe-area-inset-top, 24px);
+  --safe-bottom: env(safe-area-inset-bottom, 34px);
+  --h-nav: 44px;
+  --h-cell: 56px;
+  --h-cell-2l: 72px;
+  --h-btn: 56px;
+  --h-btn-sm: 48px;
+  --h-field: 48px;
+  --h-tap-min: 48px;
+
+  /* ---------- 圆角 ---------- */
+  --radius-card: 8px;
+  --radius-btn: 8px;
+  --radius-input: 6px;
+  --radius-tag: 4px;
+
+  /* ---------- 字号（不参与缩放） ---------- */
+  --fs-display: 40px;
+  --fs-h1: 24px;
+  --fs-h2: 20px;
+  --fs-em: 18px;
+  --fs-body: 16px;
+  --fs-sub: 14px;
+  --fs-cap: 12px;
+
+  /* ---------- 色彩 ---------- */
+  --c-primary: #1989fa;
+  --c-primary-dark: #0570db;
+  --c-success: #07c160;
+  --c-warning: #ff976a;
+  --c-danger: #ee0a24;
+
+  --bg-page: #f7f8fa;
+  --bg-card: #ffffff;
+  --bg-disabled: #f2f3f5;
+  --bg-mask: rgba(0, 0, 0, 0.6);
+
+  --line: #ebedf0;
+  --text-1: #323233;
+  --text-2: #646566;
+  --text-3: #969799;
+  --text-disabled: #c8c9cc;
+
+  /* ---------- 阴影 ---------- */
+  --shadow-card: 0 2px 8px rgba(0, 0, 0, 0.04);
+  --shadow-popup: 0 -4px 16px rgba(0, 0, 0, 0.08);
+}
+
+/* 480 档：只补字号 +1，尺寸由 vw 自动放大 1.333 */
+@media (min-width: 420px) {
+  :root {
+    --fs-body: 17px;
+    --fs-sub: 15px;
+  }
+}
+
+/* ---------- 页面骨架 ---------- */
+html,
+body,
+#app {
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+  -webkit-text-size-adjust: 100%;
+}
+
+.page {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background: var(--bg-page);
+}
+.page__hd {
+  flex: 0 0 auto;
+  padding-top: var(--safe-top);
+  background: var(--bg-card);
+}
+.page__bd {
+  flex: 1 1 auto;
+  min-height: 0; /* 关键：没有它内容区不会滚动 */
+  overflow: auto;
+  -webkit-overflow-scrolling: touch;
+}
+.page__ft {
+  flex: 0 0 auto;
+  padding: var(--sp-2) var(--sp-4) var(--safe-bottom);
+  background: var(--bg-card);
+  box-shadow: 0 -1px 0 var(--line);
+}
+
+/* ---------- 通用 ---------- */
+.card {
+  background: var(--bg-card);
+  border-radius: var(--radius-card);
+  padding: var(--sp-4);
+}
+.num {
+  font-variant-numeric: tabular-nums;
+}
+.btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: var(--h-btn);
+  border-radius: var(--radius-btn);
+  font-size: var(--fs-body);
+  font-weight: 500;
+}
+.btn--primary {
+  background: var(--c-primary);
+  color: #fff;
+}
+.btn--primary:active {
+  background: var(--c-primary-dark);
+}
+.btn--default {
+  height: var(--h-btn-sm);
+  background: var(--bg-card);
+  color: var(--text-2);
+  border: 1px solid var(--line);
+}
