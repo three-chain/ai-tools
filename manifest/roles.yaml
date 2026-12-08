@@ -1,0 +1,37 @@
+version: 1
+roles:
+  - id: rd
+    description: 研发（前端/后端/架构）：代码实现、接口设计、单测与重构
+    resources:
+      knowledge: [common, rd]
+      skills: [common, rd]
+      docs: [common, rd]
+      agents: []
+  - id: qa
+    description: 测试：用例设计、缺陷描述、验收标准、质量门禁
+    resources:
+      knowledge: [common, qa]
+      skills: [common, qa]
+      docs: [common, qa]
+      agents: []
+  - id: impl
+    description: 实施：现场部署、客户环境、数据初始化、交付验收
+    resources:
+      knowledge: [common, impl]
+      skills: [common, impl]
+      docs: [common, impl]
+      agents: []
+  - id: ops
+    description: 运维：发布回滚、监控告警、应急处理、值班
+    resources:
+      knowledge: [common, ops]
+      skills: [common, ops]
+      docs: [common, ops]
+      agents: []
+  - id: presales
+    description: 售前：方案撰写、POC、演示脚本、报价与技术澄清
+    resources:
+      knowledge: [common, presales]
+      skills: [common, presales]
+      docs: [common, presales]
+      agents: []
